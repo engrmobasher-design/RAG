@@ -183,14 +183,10 @@ with st.sidebar:
     st.subheader("Settings")
 
     try:
-        secret_key = st.secrets.get("GROQ_API_KEY", "")
-    except Exception:
-        secret_key = ""
-
-    api_key = st.text_input(
-        "Groq API key",
-        type="password"
-    ).strip() or secret_key or os.getenv("GROQ_API_KEY", "")
+    api_key = st.secrets["GROQ_API_KEY"]
+except KeyError:
+    st.error("Groq API key is not configured.")
+    st.stop()
 
     model_name = st.text_input(
         "Groq model",
