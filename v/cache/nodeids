@@ -1,0 +1,6 @@
+[
+  "tests/test_core.py::test_chunks_and_overlap",
+  "tests/test_core.py::test_empty_file",
+  "tests/test_core.py::test_invalid_overlap",
+  "tests/test_core.py::test_txt"
+]
