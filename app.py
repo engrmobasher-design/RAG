@@ -182,12 +182,11 @@ with st.sidebar:
     st.title("DocuMind AI")
     st.subheader("Settings")
 
-    try:
-    api_key = st.secrets["GROQ_API_KEY"]
-except KeyError:
-    st.error("Groq API key is not configured.")
-    st.stop()
-
+   try:
+        api_key = st.secrets["GROQ_API_KEY"]
+    except KeyError:
+        st.error("Groq API key is not configured.")
+        st.stop()
     model_name = st.text_input(
         "Groq model",
         value=MODEL_NAME
